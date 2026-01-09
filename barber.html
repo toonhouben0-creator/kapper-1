@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <title>BARBER • Boek in 10 sec</title>
+  <meta name="description" content="Moderne barbershop voor jonge klanten. Boek direct via mobiel." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --panel:#101018;
+      --panel2:#0f0f16;
+      --text:#f3f4f6;
+      --muted:#a7aab7;
+      --line:rgba(255,255,255,.10);
+      --accent:#7c3aed;  /* urban purple */
+      --accent2:#22c55e; /* whatsapp green */
+    }
+    html{scroll-behavior:smooth}
+    body{
+      background:
+        radial-gradient(900px 380px at 10% -10%, rgba(124,58,237,.30), transparent 60%),
+        radial-gradient(700px 340px at 90% 10%, rgba(34,197,94,.12), transparent 60%),
+        linear-gradient(180deg, #09090d 0%, #0b0b0f 30%, #07070a 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    .glass{
+      background: linear-gradient(180deg, rgba(16,16,24,.85), rgba(16,16,24,.55));
+      border:1px solid var(--line);
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 50px rgba(0,0,0,.55);
+    }
+    .muted{color:var(--muted)}
+    .brand-badge{
+      width:38px;height:38px;border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      display:grid;place-items:center;
+    }
+    .hero-title{
+      letter-spacing:-.03em;
+      line-height:.95;
+    }
+    .btn-primary{
+      border:0 !important;
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(99,102,241,.75)) !important;
+      box-shadow: 0 10px 30px rgba(124,58,237,.25);
+    }
+    .btn-outline-light{
+      border-color: var(--line) !important;
+      background: rgba(255,255,255,.03);
+    }
+    .btn-outline-light:hover{background: rgba(255,255,255,.06)}
+    .btn-whatsapp{
+      border:0;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(34,197,94,.65));
+      color:#04150a;
+      font-weight:800;
+      box-shadow: 0 10px 30px rgba(34,197,94,.22);
+    }
+    .chip{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:999px;
+      padding:.45rem .7rem;
+      font-weight:700;
+      font-size:.8rem;
+      color:var(--muted);
+      display:inline-flex; gap:.5rem; align-items:center;
+      width:fit-content;
+    }
+    .divider{border-top:1px solid var(--line)}
+    .shot{
+      border:1px solid var(--line);
+      border-radius: 1.1rem;
+      min-height: 140px;
+      position:relative;
+      overflow:hidden;
+      background: rgba(0,0,0,.35);
+    }
+    .shot::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(260px 120px at 20% 20%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(220px 120px at 80% 60%, rgba(34,197,94,.14), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,0));
+      opacity:.95;
+    }
+    .shot .tag{
+      position:absolute; left:12px; bottom:12px;
+      padding:.45rem .6rem;
+      border-radius:999px;
+      background: rgba(11,11,15,.75);
+      border:1px solid var(--line);
+      font-weight:800;
+      font-size:.8rem;
+      letter-spacing:.02em;
+    }
+    .card-dark{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: 1.1rem;
+    }
+    .ig{
+      border:1px solid var(--line);
+      border-radius: 1.1rem;
+      aspect-ratio: 1/1;
+      position:relative;
+      overflow:hidden;
+      background: rgba(0,0,0,.35);
+    }
+    .ig::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(220px 160px at 10% 20%, rgba(124,58,237,.20), transparent 60%),
+        radial-gradient(220px 160px at 90% 80%, rgba(255,255,255,.06), transparent 55%),
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,0));
+    }
+    .ig span{
+      position:absolute; left:10px; bottom:10px;
+      font-size:.8rem; font-weight:800;
+      background: rgba(11,11,15,.75);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:.4rem .55rem;
+      letter-spacing:.02em;
+    }
+    .navbar{
+      backdrop-filter:saturate(140%) blur(12px);
+      background: linear-gradient(180deg, rgba(11,11,15,.78), rgba(11,11,15,.55)) !important;
+      border-bottom:1px solid var(--line);
+    }
+    .nav-link{color:var(--muted) !important; font-weight:700}
+    .nav-link:hover{color:var(--text) !important}
+    .sticky-cta{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      padding:10px 12px;
+      background: linear-gradient(180deg, rgba(11,11,15,0), rgba(11,11,15,.9) 30%, rgba(11,11,15,.95));
+      border-top:1px solid rgba(255,255,255,.06);
+      z-index:60;
+    }
+    @media (min-width: 992px){
+      .sticky-cta{display:none}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+        <span class="brand-badge" aria-hidden="true">
+          <!-- SVG logo -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M6 7c1.7-1.7 4.4-1.7 6.1 0l4.9 4.9c1.7 1.7 1.7 4.4 0 6.1-1.7 1.7-4.4 1.7-6.1 0L6 13.1C4.3 11.4 4.3 8.7 6 7Z" stroke="rgba(255,255,255,.9)" stroke-width="1.8"/>
+            <path d="M10.2 10.2 7.6 7.6M16.4 16.4l-2.6-2.6" stroke="rgba(124,58,237,.9)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="lh-sm">
+          <div class="fw-black" style="letter-spacing:.08em;font-size:.9rem">BARBER</div>
+          <div class="muted" style="font-size:.75rem">urban cuts</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <div class="navbar-nav ms-auto gap-1 mt-3 mt-lg-0">
+          <a class="nav-link" href="#diensten">Diensten</a>
+          <a class="nav-link" href="#reviews">Reviews</a>
+          <a class="nav-link" href="#looks">Looks</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </div>
+
+        <div class="d-flex gap-2 ms-lg-3 mt-3 mt-lg-0">
+          <!-- VERVANG booking link -->
+          <a class="btn btn-primary fw-bold" href="#boeken">Boek nu</a>
+          <!-- VERVANG WhatsApp nummer -->
+          <a class="btn btn-whatsapp" href="https://wa.me/32XXXXXXXXX?text=Yo%20-%20ik%20wil%20een%20afspraak%20maken." target="_blank" rel="noopener">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main id="top" class="container py-4 pb-5">
+    <div class="glass p-3 p-md-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-7">
+          <div class="chip mb-3">
+            <span style="width:8px;height:8px;border-radius:999px;background:var(--accent);display:inline-block"></span>
+            Vandaag nog strak.
+          </div>
+
+          <h1 class="hero-title display-4 fw-black mb-2">FADE. BAARD.<br>CONTOUR.</h1>
+          <p class="muted mb-3 fw-semibold">
+            Minder praten. Meer resultaat. Boek direct vanaf je mobiel.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary btn-lg fw-black" href="#boeken">
+              Boek nu
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="ms-1">
+                <path d="M8 5l8 7-8 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-outline-light btn-lg fw-black" href="#diensten">Check diensten</a>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <div class="card-dark px-3 py-2 d-inline-flex align-items-baseline gap-2">
+              <span class="fw-black fs-5">4.9</span><span class="muted fw-semibold" style="font-size:.85rem">rating</span>
+            </div>
+            <div class="card-dark px-3 py-2 d-inline-flex align-items-baseline gap-2">
+              <span class="fw-black fs-5">+2k</span><span class="muted fw-semibold" style="font-size:.85rem">cuts</span>
+            </div>
+            <div class="card-dark px-3 py-2 d-inline-flex align-items-baseline gap-2">
+              <span class="fw-black fs-5">10s</span><span class="muted fw-semibold" style="font-size:.85rem">boeken</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="row g-2">
+            <div class="col-7">
+              <div class="shot">
+                <div class="tag">Low fade</div>
+              </div>
+            </div>
+            <div class="col-5">
+              <div class="shot">
+                <div class="tag">Beard</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="shot" style="min-height:160px">
+                <div class="tag">Sharp lines</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider my-3"></div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-light fw-black w-100" href="#boeken">Boek nu (snel)</a>
+            <a class="btn btn-whatsapp w-100" href="https://wa.me/32XXXXXXXXX?text=Yo%20-%20ik%20wil%20een%20afspraak%20maken." target="_blank" rel="noopener">
+              WhatsApp (direct)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIENSTEN -->
+    <section id="diensten" class="pt-4">
+      <div class="d-flex align-items-end justify-content-between mb-2">
+        <h2 class="h5 fw-black mb-0">Diensten</h2>
+        <div class="muted fw-semibold" style="font-size:.85rem">Kies. Boek. Klaar.</div>
+      </div>
+
+      <div class="row g-2">
+        <div class="col-md-4">
+          <div class="card-dark p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <h3 class="h6 fw-black mb-1">Fade</h3>
+              <span class="chip">20–30 min</span>
+            </div>
+            <p class="muted fw-semibold mb-3">Strak. Clean. Past altijd.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="fw-black fs-5">€25</div>
+              <a class="btn btn-primary fw-black" href="#boeken">Boek nu</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-dark p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <h3 class="h6 fw-black mb-1">Baard</h3>
+              <span class="chip">15–25 min</span>
+            </div>
+            <p class="muted fw-semibold mb-3">Trim + shape. Geen gedoe.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="fw-black fs-5">€18</div>
+              <a class="btn btn-primary fw-black" href="#boeken">Boek nu</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-dark p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <h3 class="h6 fw-black mb-1">Contour</h3>
+              <span class="chip">10–15 min</span>
+            </div>
+            <p class="muted fw-semibold mb-3">Lines scherp. Fresh look.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="fw-black fs-5">€12</div>
+              <a class="btn btn-primary fw-black" href="#boeken">Boek nu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section id="reviews" class="pt-4">
+      <div class="d-flex align-items-end justify-content-between mb-2">
+        <h2 class="h5 fw-black mb-0">Ze praten. Jij boekt.</h2>
+        <div class="muted fw-semibold" style="font-size:.85rem">Social proof</div>
+      </div>
+
+      <div class="row g-2">
+        <div class="col-md-4">
+          <div class="card-dark p-3 h-100">
+            <div class="mb-2">★★★★★</div>
+            <div class="fw-semibold">“Snelste fade van m’n leven. Clean.”</div>
+            <div class="muted fw-semibold mt-2" style="font-size:.85rem">— Jay</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-dark p-3 h-100">
+            <div class="mb-2">★★★★★</div>
+            <div class="fw-semibold">“Baard super strak. Geen wachttijd.”</div>
+            <div class="muted fw-semibold mt-2" style="font-size:.85rem">— Sam</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-dark p-3 h-100">
+            <div class="mb-2">★★★★★</div>
+            <div class="fw-semibold">“Altijd sharp lines. Elke keer.”</div>
+            <div class="muted fw-semibold mt-2" style="font-size:.85rem">— Mo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-primary fw-black" href="#boeken">Boek nu</a>
+        <a class="btn btn-outline-light fw-black" href="#contact">Contact</a>
+      </div>
+    </section>
+
+    <!-- IG / VISUAL -->
+    <section id="looks" class="pt-4">
+      <div class="d-flex align-items-end justify-content-between mb-2">
+        <h2 class="h5 fw-black mb-0">Looks</h2>
+        <div class="muted fw-semibold" style="font-size:.85rem">Instagram vibe</div>
+      </div>
+
+      <div class="row g-2">
+        <div class="col-4"><div class="ig"><span>#fade</span></div></div>
+        <div class="col-4"><div class="ig"><span>#beard</span></div></div>
+        <div class="col-4"><div class="ig"><span>#lines</span></div></div>
+        <div class="col-4"><div class="ig"><span>#fresh</span></div></div>
+        <div class="col-4"><div class="ig"><span>#urban</span></div></div>
+        <div class="col-4"><div class="ig"><span>#daily</span></div></div>
+      </div>
+
+      <div class="card-dark p-3 mt-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>
+            <div class="fw-black">Wil je échte foto’s?</div>
+            <div class="muted fw-semibold" style="font-size:.9rem">Link je Instagram of embed je feed.</div>
+          </div>
+          <!-- VERVANG je instagram link -->
+          <a class="btn btn-outline-light fw-black" href="https://instagram.com/" target="_blank" rel="noopener">Open Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOEKEN -->
+    <section id="boeken" class="pt-4">
+      <div class="glass p-3 p-md-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-7">
+            <h2 class="h3 fw-black mb-2">Boek. Nu.</h2>
+            <p class="muted fw-semibold mb-0">Kies tijd → bevestig → klaar.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="d-grid gap-2">
+              <!-- VERVANG booking URL (bijv. Treatwell, Calendly, SimplyBook, etc.) -->
+              <a class="btn btn-primary btn-lg fw-black" href="https://your-booking-link.example" target="_blank" rel="noopener">
+                Start booking
+              </a>
+
+              <a class="btn btn-whatsapp btn-lg" href="https://wa.me/32XXXXXXXXX?text=Yo%20-%20ik%20wil%20nu%20boeken.%20Welke%20tijden%20heb%20je%3F" target="_blank" rel="noopener">
+                WhatsApp (sneller)
+              </a>
+
+              <a class="btn btn-outline-light fw-black" href="#contact">Of bel / kom langs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="pt-4 pb-5">
+      <div class="d-flex align-items-end justify-content-between mb-2">
+        <h2 class="h5 fw-black mb-0">Contact</h2>
+        <div class="muted fw-semibold" style="font-size:.85rem">Snel antwoord</div>
+      </div>
+
+      <div class="row g-2">
+        <div class="col-lg-6">
+          <div class="card-dark p-3 h-100">
+            <div class="fw-black">Adres</div>
+            <div class="muted fw-semibold">Straat 12, 1000 Brussel</div>
+
+            <div class="mt-3 fw-black">Open</div>
+            <div class="muted fw-semibold">Ma–Za • 10:00–19:00</div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <!-- VERVANG maps link -->
+              <a class="btn btn-outline-light fw-black" href="https://maps.google.com" target="_blank" rel="noopener">Route</a>
+              <a class="btn btn-primary fw-black" href="#boeken">Boek nu</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card-dark p-3 h-100">
+            <div class="fw-black">WhatsApp</div>
+            <div class="muted fw-semibold">DM = snelste.</div>
+
+            <div class="d-grid gap-2 mt-3">
+              <a class="btn btn-whatsapp btn-lg" href="https://wa.me/32XXXXXXXXX?text=Yo%20-%20ik%20wil%20een%20afspraak%20maken." target="_blank" rel="noopener">
+                App ons nu
+              </a>
+              <!-- VERVANG tel -->
+              <a class="btn btn-outline-light btn-lg fw-black" href="tel:+32XXXXXXXXX">Bel</a>
+              <!-- VERVANG mail -->
+              <a class="btn btn-outline-light fw-black" href="mailto:info@barber.be">Mail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="pt-4 muted fw-semibold" style="font-size:.85rem">
+        © <span id="y"></span> BARBER • urban cuts
+      </footer>
+    </section>
+  </main>
+
+  <!-- Sticky CTA (mobile) -->
+  <div class="sticky-cta d-lg-none">
+    <div class="container d-flex gap-2">
+      <a class="btn btn-primary fw-black flex-fill" href="#boeken">Boek nu</a>
+      <a class="btn btn-whatsapp fw-black" href="https://wa.me/32XXXXXXXXX?text=Yo%20-%20ik%20wil%20nu%20boeken." target="_blank" rel="noopener">WA</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
